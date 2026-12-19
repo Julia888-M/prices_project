@@ -14,7 +14,7 @@ def fmt_num(val, decimals=0, suffix=""):
 st.title("Движок ценообразования: Юнит-экономика, ABC-XYZ и Эластичность спроса")
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_FILE = BASE_DIR / "data" / "historical_sales.csv"
+DEFAULT_FILE = BASE_DIR / "dataset" / "historical_sales.csv"
 
 # Карта базовой ценовой эластичности по ABC-XYZ кластерам
 CLUSTER_ELASTICITY = {

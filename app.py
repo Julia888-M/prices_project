@@ -144,7 +144,7 @@ with tab2:
     st.subheader("Автоматическая сегментация ABC-XYZ и переоценка портфеля")
 
     uploaded_file = st.file_uploader(
-        "Загрузите CSV (по умолчанию используется data/historical_sales.csv)",
+        "Загрузите CSV (по умолчанию используется dataset/historical_sales.csv)",
         type=["csv", "txt"]
     )
 

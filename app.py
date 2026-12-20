@@ -1,11 +1,21 @@
 from pathlib import Path
+from PIL import Image
 import numpy as np
 import pandas as pd
 import streamlit as st
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
-st.set_page_config(page_title="AI Pricing, Elasticity & Working Capital Engine", layout="wide")
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_FILE = BASE_DIR / "dataset" / "historical_sales.csv"
+ICON_PATH = BASE_DIR / "dataset" / "toyota_icon.png"
+
+
+st.set_page_config(
+    page_title="Toyota Aftersales | Pricing & Working Capital Engine",
+    page_icon=Image.open(ICON_PATH) if ICON_PATH.exists() else "🚗",
+    layout="wide"
+)
 
 
 def fmt_num(val, decimals=0, suffix=""):
@@ -16,9 +26,6 @@ def fmt_num(val, decimals=0, suffix=""):
 
 
 st.title("Движок динамического ценообразования, ML-кластеризации и оборотного капитала")
-
-BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_FILE = BASE_DIR / "dataset" / "historical_sales.csv"
 
 CLUSTER_ELASTICITY = {
     "AX": -2.1, "AY": -1.7, "AZ": -1.3,
